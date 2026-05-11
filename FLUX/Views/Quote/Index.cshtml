@@ -1,0 +1,47 @@
+﻿@model FluxLogistics.Models.Quote
+
+@{
+    ViewData["Title"] = "Заявка за оферта";
+}
+
+<div class="container mt-5">
+    <h2>Заявка за оферта</h2>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label>Име и фамилия</label>
+            <input type="text" name="FullName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Имейл</label>
+            <input type="email" name="Email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Телефон</label>
+            <input type="text" name="Phone" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>От (град/държава)</label>
+            <input type="text" name="Origin" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>До (град/държава)</label>
+            <input type="text" name="Destination" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Описание на товара</label>
+            <textarea name="CargoDescription" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Тегло (кг)</label>
+            <input type="number" name="Weight" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Изпрати заявка</button>
+    </form>
+</div>

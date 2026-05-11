@@ -1,0 +1,77 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FLUX Logistics</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    ⚡ FLUX Logistics
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                      
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Shipment" asp-action="Track">Проследяване</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Quote" asp-action="Index">Оферта</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Contact">Контакти</a>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item d-flex align-items-center ms-2">
+                                <span class="nav-link text-warning" style="font-family:'Bebas Neue',sans-serif; letter-spacing:0.08em;">
+                                    ⚡ @UserManager.GetUserName(User)
+                                </span>
+                            </li>
+                            <li class="nav-item ms-1">
+                                <form method="post" asp-area="Identity" asp-page="/Account/Logout"
+                                      asp-route-returnUrl="@Url.Action("Index","Home")">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-nav-auth">Изход</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item ms-2">
+                                <a asp-area="Identity" asp-page="/Account/Login" class="btn-nav-auth btn-nav-auth--outline">Вход</a>
+                            </li>
+                            <li class="nav-item ms-1">
+                                <a asp-area="Identity" asp-page="/Account/Register" class="btn-nav-auth">Регистрация</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-0">© @DateTime.Now.Year FLUX Logistics. Всички права запазени.</p>
+        </div>
+    </footer>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

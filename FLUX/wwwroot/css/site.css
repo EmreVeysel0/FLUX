@@ -1,0 +1,136 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+/* ?? Navbar ?? */
+.navbar {
+    border-bottom: 1px solid rgba(240,165,0,0.15);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+    .navbar-brand:hover {
+        color: #f0a500 !important;
+    }
+
+.nav-link {
+    color: rgba(255,255,255,0.75) !important;
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0.35rem 0.6rem !important;
+    position: relative;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0.6rem;
+        right: 0.6rem;
+        height: 1px;
+        background: #f0a500;
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+    }
+
+    .nav-link:hover {
+        color: #fff !important;
+    }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+    .nav-link.active {
+        color: #fff !important;
+    }
+
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+/* ?? Buttons ?? */
+.btn,
+.btn-primary {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #f0a500 !important;
+    border-radius: 0 !important;
+    color: rgba(255,255,255,0.75) !important;
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0.35rem 0.6rem;
+    text-decoration: none;
+    transition: color 0.2s;
+    box-shadow: none !important;
+    cursor: pointer;
+    position: relative;
+}
+
+    .btn:hover,
+    .btn-primary:hover {
+        color: #fff !important;
+    }
+
+    .btn:focus,
+    .btn-primary:focus,
+    .btn:active:focus {
+        box-shadow: none !important;
+    }
+
+/* ?? Navbar auth buttons ?? */
+.btn-nav-auth {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0.35rem 0.6rem;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s;
+    cursor: pointer;
+    line-height: 1.6;
+    position: relative;
+}
+
+    .btn-nav-auth::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0.6rem;
+        right: 0.6rem;
+        height: 1px;
+        background: #f0a500;
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+    }
+
+    .btn-nav-auth:hover {
+        color: #fff;
+    }
+
+        .btn-nav-auth:hover::after {
+            transform: scaleX(1);
+        }

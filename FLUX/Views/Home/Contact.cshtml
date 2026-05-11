@@ -1,0 +1,277 @@
+﻿@{
+    ViewData["Title"] = "Контакти";
+}
+
+<div class="container py-5">
+
+    <div class="mb-5">
+        <p class="contact-tag">Свържете се с нас</p>
+        <h1 class="contact-title">Как можем да <span>помогнем?</span></h1>
+        <p class="contact-meta">Екипът ни е на разположение в работни дни от 09:00 до 18:00 ч.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+            <div class="contact-card">
+                <div class="contact-card-dot"></div>
+                <div>
+                    <p class="contact-card-label">Адрес</p>
+                    <p class="contact-card-value">бул. Цариградско шосе 100</p>
+                    <p class="contact-card-value">София 1784, България</p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-card-dot"></div>
+                <div>
+                    <p class="contact-card-label">Телефон</p>
+                    <p class="contact-card-value">+359 2 000 0000</p>
+                    <p class="contact-card-value">+359 88 000 0000</p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-card-dot"></div>
+                <div>
+                    <p class="contact-card-label">Имейл</p>
+                    <p class="contact-card-value">info@@fluxlogistics.bg</p>
+                    <p class="contact-card-value">support@@fluxlogistics.bg</p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-card-dot"></div>
+                <div>
+                    <p class="contact-card-label">Работно време</p>
+                    <p class="contact-card-value">Пон — Пет: 09:00 – 18:00</p>
+                    <p class="contact-card-value contact-card-muted">Събота и неделя: почивен ден</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-wrap">
+            <p class="contact-form-tag">Изпратете съобщение</p>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="contact-alert-success">@TempData["Success"]</div>
+            }
+
+            <form method="post" asp-controller="Home" asp-action="Contact">
+                @Html.AntiForgeryToken()
+                <div class="contact-row">
+                    <div class="contact-field">
+                        <label class="contact-label">Име и фамилия</label>
+                        <input type="text" name="FullName" class="contact-input" placeholder="Иван Иванов" required />
+                    </div>
+                    <div class="contact-field">
+                        <label class="contact-label">Имейл адрес</label>
+                        <input type="email" name="Email" class="contact-input" placeholder="ivan@@email.com" required />
+                    </div>
+                </div>
+                <div class="contact-field">
+                    <label class="contact-label">Телефон <span class="contact-optional">(незадължително)</span></label>
+                    <input type="text" name="Phone" class="contact-input" placeholder="+359 88 000 0000" />
+                </div>
+                <div class="contact-field">
+                    <label class="contact-label">Относно</label>
+                    <select name="Subject" class="contact-input">
+                        <option value="">— Изберете тема —</option>
+                        <option value="tracking">Проследяване на пратка</option>
+                        <option value="quote">Заявка за оферта</option>
+                        <option value="complaint">Рекламация</option>
+                        <option value="other">Друго</option>
+                    </select>
+                </div>
+                <div class="contact-field">
+                    <label class="contact-label">Съобщение</label>
+                    <textarea name="Message" class="contact-input contact-textarea" placeholder="Опишете вашето запитване..." required></textarea>
+                </div>
+                <button type="submit" class="contact-btn">Изпрати съобщение →</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .contact-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #c47f00;
+        margin-bottom: 0.4rem;
+    }
+
+    .contact-title {
+        font-size: 1.9rem;
+        font-weight: 600;
+        color: #c47f00;
+        margin-bottom: 0.4rem;
+    }
+
+        .contact-title span {
+            color: #c47f00;
+        }
+
+    .contact-meta {
+        font-size: 0.85rem;
+        color: #666680;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.8fr;
+        gap: 2.5rem;
+        align-items: start;
+    }
+    
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .contact-card {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 1rem 1.2rem;
+        border: 1px solid #dcdce8;
+        border-left: 2px solid #c47f00;
+        background: #f5f5f7;
+        transition: background 0.2s;
+    }
+
+        .contact-card:hover {
+            background: #ececf0;
+        }
+
+    .contact-card-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c47f00;
+        margin-top: 0.45rem;
+        flex-shrink: 0;
+    }
+
+    .contact-card-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c47f00;
+        margin-bottom: 0.3rem;
+    }
+
+    .contact-card-value {
+        font-size: 0.85rem;
+        color: #444460;
+        margin-bottom: 0.1rem;
+    }
+
+    .contact-card-muted {
+        color: #9999b0 !important;
+    }
+
+    .contact-form-wrap {
+        background: #f5f5f7;
+        border: 1px solid #dcdce8;
+        padding: 1.8rem 2rem;
+    }
+
+    .contact-form-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #c47f00;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #dcdce8;
+    }
+
+    .contact-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .contact-field {
+        margin-bottom: 1rem;
+    }
+
+    .contact-label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #666680;
+        margin-bottom: 0.4rem;
+    }
+
+    .contact-optional {
+        font-size: 0.68rem;
+        color: #aaaabc;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    .contact-input {
+        width: 100%;
+        background: #fff;
+        border: 1px solid #dcdce8;
+        color: #1a1a2e;
+        font-size: 0.88rem;
+        padding: 0.6rem 0.85rem;
+        font-family: inherit;
+        outline: none;
+        border-radius: 0;
+        -webkit-appearance: none;
+        transition: border-color 0.2s;
+    }
+
+        .contact-input:focus {
+            border-color: #c47f00;
+            background: #fffdf5;
+        }
+
+        .contact-input::placeholder {
+            color: #aaaabc;
+        }
+
+        .contact-input option {
+            background: #fff;
+            color: #1a1a2e;
+        }
+
+    .contact-textarea {
+        resize: vertical;
+        min-height: 130px;
+    }
+
+    .contact-btn {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #c47f00;
+        color: #444460;
+        font-size: 0.88rem;
+        padding: 0.4rem 0;
+        cursor: pointer;
+        transition: color 0.2s;
+        letter-spacing: 0.04em;
+        margin-top: 0.5rem;
+    }
+
+        .contact-btn:hover {
+            color: #0a0a0f;
+        }
+
+    .contact-alert-success {
+        background: rgba(80,200,120,0.08);
+        border-left: 2px solid #50c878;
+        color: #1a7a3a;
+        font-size: 0.83rem;
+        padding: 0.7rem 1rem;
+        margin-bottom: 1.2rem;
+    }
+</style>
